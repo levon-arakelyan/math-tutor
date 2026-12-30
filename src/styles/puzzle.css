@@ -1,0 +1,109 @@
+/* The puzzle at the top, on graph paper */
+.puzzle {
+  overflow: hidden;
+  background: var(--color-paper);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-puzzle);
+}
+
+.puzzle-task {
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--weight-strong);
+  line-height: 1.4;
+  border-bottom: var(--border) solid var(--color-ink);
+}
+
+.puzzle svg:not(.svg-inline--fa) {
+  display: block;
+  width: 100%;
+}
+
+.puzzle-grid {
+  stroke: var(--color-line);
+}
+
+.puzzle-axes {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 2;
+}
+
+.puzzle-curve {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.puzzle-star {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.is-solved .puzzle-curve {
+  stroke: var(--color-correct);
+}
+
+.is-solved .puzzle-star {
+  animation: puzzle-star 500ms ease-out;
+}
+
+.puzzle-handle {
+  cursor: grab;
+  outline: none;
+  /* Dragging it must not scroll the page. */
+  touch-action: none;
+}
+
+.puzzle-handle:active {
+  cursor: grabbing;
+}
+
+.puzzle-reach {
+  fill: var(--color-blue);
+  opacity: 0.14;
+}
+
+.puzzle-handle:is(:hover, :focus-visible) .puzzle-reach {
+  opacity: 0.3;
+}
+
+.puzzle-dot {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 3;
+}
+
+.puzzle-result {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--size-control) + 2 * var(--space-3));
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--border) solid var(--color-ink);
+}
+
+.puzzle-result strong {
+  color: var(--color-correct);
+  line-height: 1.35;
+}
+
+.equation {
+  font-family: var(--font-formula);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.equation sup {
+  line-height: 0;
+}
+
+@keyframes puzzle-star {
+  40% {
+    transform: scale(1.7) rotate(40deg);
+  }
+}
