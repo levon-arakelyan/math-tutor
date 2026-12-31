@@ -8,19 +8,22 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
 import './styles/puzzle.css';
+import './styles/pages.css';
 import './styles/motion.css';
 import { App } from './App.jsx';
+import { findPage } from './config/pages.js';
 
 /** The styles of the icons are in our CSS, so that the icons have the right size before the script starts. */
 config.autoAddCss = false;
 
 const root = document.getElementById('root');
+/** The built page already has its HTML: see vite.config.js. In development it is empty. */
+const isBuilt = Boolean(root.firstElementChild);
 const page = (
   <StrictMode>
-    <App />
+    <App page={findPage(window.location.pathname)} isDrawnByScript={!isBuilt} />
   </StrictMode>
 );
 
-/** The built page already has its HTML: see vite.config.js. In development it is empty. */
-if (root.firstElementChild) hydrateRoot(root, page);
+if (isBuilt) hydrateRoot(root, page);
 else createRoot(root).render(page);

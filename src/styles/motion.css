@@ -35,6 +35,20 @@
     --order: 3;
   }
 
+  /* The star of the badge shines, its two sparkles in turn. */
+  .teacher-star {
+    animation: shine var(--time-shine) ease-in-out infinite alternate;
+  }
+
+  .teacher-star::before,
+  .teacher-star::after {
+    animation: sparkle var(--time-shine) ease-in-out infinite;
+  }
+
+  .teacher-star::after {
+    animation-delay: calc(var(--time-shine) / 2);
+  }
+
   /* The line between the steps goes from each number to the next. */
   .steps {
     --line-hidden: inset(0 100% 0 0);
@@ -106,6 +120,25 @@
   from {
     opacity: 0;
     transform: translateY(var(--distance-rise));
+  }
+}
+
+@keyframes shine {
+  from {
+    filter: drop-shadow(0 0 1px var(--color-accent));
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-45deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: none;
   }
 }
 

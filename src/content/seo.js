@@ -1,14 +1,20 @@
+import { LANGUAGE } from '../config/pages.js';
 import { TEXTS } from './texts.js';
 
-/** The texts for search results and shared links. Google shows about 60 letters of the title and 155 of the description. */
+/** The first page. The texts for search results and shared links. Google shows about 60 letters of the title and 155 of the description. */
 export const SEO_TEXTS = {
-  title: 'Մաթեմատիկայի դասեր՝ Միասնական, SAT, ACT | MatExams',
+  title: 'Մաթեմատիկայի կրկնուսույց՝ Միասնական, SAT, ACT | MatExams',
   description:
-    'Մաթեմատիկայի անհատական և խմբային դասեր՝ Երևանում և առցանց։ Պատրաստում ենք Միասնական, SAT և ACT քննություններին։ Երեք ուսուցիչ և սեփական հարթակ',
-  imageAlt: 'MatExams՝ մաթեմատիկայի դասեր',
+    'Մաթեմատիկայի անհատական և խմբային պարապմունքներ՝ Երևանում և առցանց։ Պատրաստում ենք Միասնական, SAT և ACT քննություններին։ Երեք կրկնուսույց և սեփական հարթակ',
   city: 'Երևան',
   country: 'Հայաստան',
   topics: ['Մաթեմատիկա', 'Միասնական քննություն', 'SAT', 'ACT'],
+};
+
+/** What is on the picture of shared links, by the language of the page */
+export const IMAGE_ALT = {
+  [LANGUAGE.ARMENIAN]: 'MatExams՝ մաթեմատիկայի դասեր',
+  [LANGUAGE.ENGLISH]: 'MatExams: math lessons, SAT and ACT',
 };
 
 /** The same questions as on the page: search engines require it. */

@@ -1,27 +1,73 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
-import { DOMAIN } from '../config/site.js';
-import { TEXTS } from '../content/texts.js';
+import { ICONS } from '../config/icons.js';
+import { PAGE_KIND, PAGES } from '../config/pages.js';
+import { DOMAIN, MESSENGERS } from '../config/site.js';
+import { EXAMS } from '../content/exams.js';
+import { LESSONS } from '../content/lessons.js';
+import { usePage, useTexts } from '../hooks/usePage.jsx';
 import { Brand } from './Brand.jsx';
+import { SectionLinks } from './SectionLinks.jsx';
+
+/** The other pages in the language of the open one. Search engines find them by these links. */
+const getLinks = (kind, contents, language) =>
+  PAGES.filter((page) => page.kind === kind && page.language === language).map(({ id, path }) => ({
+    href: path,
+    name: contents[id].name,
+  }));
 
 export function Footer() {
+  const { footer, contact } = useTexts();
+  const { language } = usePage();
   /** Not in the built HTML: there it would be the year of the build. */
   const [year, setYear] = useState(null);
   useEffect(() => setYear(new Date().getFullYear()), []);
+  const lessons = getLinks(PAGE_KIND.LESSON, LESSONS, language);
   return (
-    <footer className="site-footer">
+    <footer className="site-footer is-dark">
       <div className="wrap">
-        <Brand />
-        <nav aria-label={TEXTS.menu}>
-          {TEXTS.links.map(({ id, name }) => (
-            <a key={id} href={`#${id}`}>
-              {name}
-            </a>
-          ))}
-        </nav>
-        <span>
-          © {year} {DOMAIN}
-        </span>
+        <div className="footer-about">
+          <Brand />
+          <p>{footer.about}</p>
+        </div>
+        <FooterLinks title={footer.exams} links={getLinks(PAGE_KIND.EXAM, EXAMS, language)} />
+        {lessons.length > 0 && <FooterLinks title={footer.lessons} links={lessons} />}
+        <div>
+          <h2>{footer.sections}</h2>
+          <SectionLinks />
+        </div>
+        <div>
+          <h2>{contact.messengers}</h2>
+          <ul>
+            {MESSENGERS.map(({ id, name, href }) => (
+              <li key={id}>
+                <a href={href} target="_blank" rel="noreferrer">
+                  <FontAwesomeIcon icon={ICONS[id]} fixedWidth /> {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="footer-end">
+          <span>
+            © {year} {DOMAIN}
+          </span>
+          <span>{contact.address}</span>
+        </div>
       </div>
     </footer>
   );
 }
+
+const FooterLinks = ({ title, links }) => (
+  <nav aria-label={title}>
+    <h2>{title}</h2>
+    <ul>
+      {links.map(({ href, name }) => (
+        <li key={href}>
+          <a href={href}>{name}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);

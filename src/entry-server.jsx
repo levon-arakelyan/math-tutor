@@ -2,10 +2,10 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App.jsx';
 
-/** The page as HTML. vite.config.js puts it in index.html when the site is built. */
-export const render = () =>
+/** A page as HTML. vite.config.js puts it in the files when the site is built. */
+export const render = (page) =>
   renderToString(
     <StrictMode>
-      <App />
+      <App page={page} />
     </StrictMode>,
   );

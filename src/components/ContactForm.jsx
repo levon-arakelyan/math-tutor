@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
-import { FORM, SITE_NAME } from '../config/site.js';
-import { TEXTS } from '../content/texts.js';
+import { CONTACT_TYPES, FORM, SITE_NAME } from '../config/site.js';
+import { useTexts } from '../hooks/usePage.jsx';
 
 const STATUS = { READY: 'ready', SENDING: 'sending', SENT: 'sent', FAILED: 'failed' };
 
-async function send(fields) {
+async function send(subject, fields) {
   if (!FORM.ACCESS_KEY) throw new Error('FORM.ACCESS_KEY of src/config/site.js is empty');
   const response = await fetch(FORM.URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
       access_key: FORM.ACCESS_KEY,
-      subject: TEXTS.contact.form.subject,
+      subject,
       from_name: SITE_NAME,
       ...fields,
     }),
@@ -23,14 +23,25 @@ async function send(fields) {
   if (!response.ok || !success) throw new Error(`The message was not sent: ${response.status}`);
 }
 
-const NO_CONTACTS = { phone: '', email: '' };
+/** The name of the switch. Only the chosen contact is sent, so the switch itself is not. */
+const SWITCH = 'contact-type';
+/** The ID of the text next to the switch */
+const CONTACT_LABEL = 'contact-label';
 
-/** A phone or an email, and an optional message. They come to our inbox through Web3Forms. */
+/** Removes the forbidden characters, and the cursor stays where it was. */
+function clean(field, forbidden) {
+  const text = field.value.replace(forbidden, '');
+  if (text === field.value) return;
+  const cursor = field.value.slice(0, field.selectionStart).replace(forbidden, '').length;
+  field.value = text;
+  field.setSelectionRange(cursor, cursor);
+}
+
+/** A name, a phone or an email, and an optional message. They come to our inbox through Web3Forms. */
 export function ContactForm() {
-  const texts = TEXTS.contact.form;
+  const texts = useTexts().contact.form;
   const [status, setStatus] = useState(STATUS.READY);
-  /** One of them is enough, so each is required only while the other is empty. */
-  const [contacts, setContacts] = useState(NO_CONTACTS);
+  const [contactType, setContactType] = useState(CONTACT_TYPES[0].id);
   const isSending = status === STATUS.SENDING;
 
   const submit = async (event) => {
@@ -39,9 +50,10 @@ export function ContactForm() {
     const form = event.currentTarget;
     setStatus(STATUS.SENDING);
     try {
-      await send(Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim())));
+      const fields = [...new FormData(form)].filter(([name, value]) => name !== SWITCH && value.trim());
+      await send(texts.subject, Object.fromEntries(fields));
       form.reset();
-      setContacts(NO_CONTACTS);
+      setContactType(CONTACT_TYPES[0].id);
       setStatus(STATUS.SENT);
     } catch (error) {
       console.error(error);
@@ -49,43 +61,72 @@ export function ContactForm() {
     }
   };
 
-  /** Filling in one field also removes the error of the other. */
-  const change = ({ currentTarget }) => {
-    const { phone, email } = currentTarget.form.elements;
-    [phone, email].forEach((field) => field.setCustomValidity(''));
-    setContacts({ phone: phone.value, email: email.value });
-  };
-  const showError = ({ currentTarget }, invalid) =>
-    currentTarget.setCustomValidity(currentTarget.validity.valueMissing ? texts.missing : invalid);
+  const showError = ({ currentTarget: field }, { missing, invalid }) =>
+    field.setCustomValidity(field.validity.valueMissing ? missing : invalid);
+  const hideError = ({ currentTarget }) => currentTarget.setCustomValidity('');
 
   return (
     <form className="contact-form" onSubmit={submit}>
       <p className="contact-hint">{texts.hint}</p>
       <label>
-        {texts.phone}
+        <span className="is-required">{texts.name}</span>
         <input
-          type="tel"
-          name="phone"
-          autoComplete="tel"
-          required={!contacts.email}
-          pattern={FORM.PHONE_PATTERN}
-          maxLength={FORM.MAX_PHONE}
-          onInvalid={(event) => showError(event, texts.invalidPhone)}
-          onInput={change}
+          type="text"
+          name="name"
+          autoComplete="name"
+          required
+          pattern={FORM.NAME_PATTERN}
+          maxLength={FORM.MAX_NAME}
+          onInvalid={(event) => showError(event, { missing: texts.missingName, invalid: texts.missingName })}
+          onInput={hideError}
         />
       </label>
-      <label>
-        {texts.email}
-        <input
-          type="email"
-          name="email"
-          autoComplete="email"
-          required={!contacts.phone}
-          maxLength={FORM.MAX_EMAIL}
-          onInvalid={(event) => showError(event, texts.invalidEmail)}
-          onInput={change}
-        />
-      </label>
+      <div role="group" aria-labelledby={CONTACT_LABEL}>
+        <div className="contact-choice">
+          <span id={CONTACT_LABEL} className="is-required">
+            {texts.contact}
+          </span>
+          <div className="contact-types">
+            {CONTACT_TYPES.map(({ id }) => (
+              <label key={id}>
+                <input
+                  type="radio"
+                  name={SWITCH}
+                  value={id}
+                  checked={id === contactType}
+                  onChange={() => setContactType(id)}
+                />
+                <FontAwesomeIcon icon={ICONS[id]} />
+                <span>{texts[id].name}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="contact-field">
+          <FontAwesomeIcon icon={ICONS[contactType]} />
+          {/* The other one keeps its text, but it is neither checked nor sent. */}
+          {CONTACT_TYPES.map(({ id, type, pattern, maxLength, forbidden }) => (
+            <input
+              key={id}
+              type={type}
+              name={id}
+              aria-label={texts[id].label}
+              placeholder={texts[id].example}
+              autoComplete={type}
+              required
+              hidden={id !== contactType}
+              disabled={id !== contactType}
+              pattern={pattern}
+              maxLength={maxLength}
+              onInvalid={(event) => showError(event, texts[id])}
+              onInput={(event) => {
+                hideError(event);
+                if (forbidden) clean(event.currentTarget, forbidden);
+              }}
+            />
+          ))}
+        </div>
+      </div>
       <label>
         {texts.message}
         <textarea name="message" rows={FORM.ROWS} maxLength={FORM.MAX_MESSAGE} placeholder={texts.example} />

@@ -1,10 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
 import { SECTION } from '../config/site.js';
-import { TEXTS } from '../content/texts.js';
+import { useTexts } from '../hooks/usePage.jsx';
 
-export function Faq() {
-  const { title, items } = TEXTS.faq;
+/** `items` are { question, answer } */
+export function Faq({ items }) {
+  const { title } = useTexts().faq;
   return (
     <section id={SECTION.FAQ} className="section">
       <div className="wrap faq">

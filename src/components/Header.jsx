@@ -1,21 +1,19 @@
 import { SECTION } from '../config/site.js';
-import { TEXTS } from '../content/texts.js';
+import { useTexts } from '../hooks/usePage.jsx';
 import { Brand } from './Brand.jsx';
+import { LanguageSwitch } from './LanguageSwitch.jsx';
+import { SectionLinks } from './SectionLinks.jsx';
 
 export function Header() {
+  const texts = useTexts();
   return (
     <header className="site-header">
       <div className="wrap">
         <Brand />
-        <nav aria-label={TEXTS.menu}>
-          {TEXTS.links.map(({ id, name }) => (
-            <a key={id} href={`#${id}`}>
-              {name}
-            </a>
-          ))}
-        </nav>
+        <SectionLinks />
+        <LanguageSwitch />
         <a className="button is-dark" href={`#${SECTION.CONTACT}`}>
-          {TEXTS.write}
+          {texts.write}
         </a>
       </div>
     </header>

@@ -1,0 +1,353 @@
+/* The pages of the exams and the lessons */
+.hero.is-page h1 {
+  font-size: var(--text-h2);
+  line-height: 1.12;
+}
+
+/* The same page in the other language, in the header */
+.language-switch {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-paper);
+  border-radius: var(--radius-full);
+}
+
+.language-switch a {
+  display: grid;
+  place-items: center;
+  min-height: var(--size-language);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  border-radius: var(--radius-full);
+}
+
+.language-switch a:hover {
+  background: var(--color-soft);
+}
+
+.language-switch a[aria-current] {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+/* The test in numbers, on the same card as the puzzle of the first page */
+.exam-facts {
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-puzzle);
+}
+
+.exam-facts h2 {
+  font-size: var(--text-xl);
+}
+
+.exam-facts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin-block: var(--space-4);
+}
+
+.exam-facts dt {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: var(--text-number);
+  font-weight: var(--weight-title);
+  font-stretch: var(--stretch-title);
+  line-height: 1.2;
+}
+
+.exam-facts dd,
+.exam-facts p {
+  line-height: 1.45;
+}
+
+.exam-facts p {
+  padding-top: var(--space-4);
+  color: var(--color-ink-soft);
+  border-top: 1px solid var(--color-line);
+}
+
+.exam-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.exam-topics li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  line-height: 1.45;
+}
+
+.exam-topics svg {
+  flex: none;
+  color: var(--color-blue);
+}
+
+/* One teacher takes the whole row: the name is next to the text. */
+.teachers.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.teachers.is-single .teacher {
+  grid-row: auto;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.teachers.is-single .teacher-name {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.teachers.is-single .teacher-text {
+  grid-row: auto;
+  grid-template-rows: auto 1fr;
+}
+
+/* The links from the first page to the exams */
+.program-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.program-links a,
+.programs h3 a {
+  color: var(--color-blue);
+  text-underline-offset: 0.3em;
+}
+
+.program-links a {
+  font-weight: var(--weight-strong);
+}
+
+/* The picture of a lesson. Its card, grid and axes are those of the puzzle: see puzzle.css. */
+.lesson-figure {
+  margin: 0;
+}
+
+.lesson-figure math {
+  font-size: var(--text-lg);
+}
+
+.figure-help {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.figure-dot {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+}
+
+.figure-head {
+  fill: var(--color-blue);
+}
+
+/* With a white edge, so that lines behind a name don't disturb. */
+.figure-name {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 5;
+  paint-order: stroke;
+  font-family: var(--font-formula);
+  font-size: var(--text-xl);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.figure-name.is-main {
+  fill: var(--color-blue);
+  font-weight: bold;
+}
+
+.figure-name.is-after {
+  text-anchor: start;
+}
+
+.figure-letter {
+  font-style: italic;
+}
+
+.figure-index {
+  font-size: 0.7em;
+}
+
+.figure-block {
+  fill: var(--color-main);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.figure-block.is-first {
+  fill: var(--color-ink);
+}
+
+.figure-block.is-new {
+  fill: var(--color-accent);
+}
+
+.figure-block + .figure-name {
+  stroke: none;
+}
+
+/* A lesson: one column of text */
+.lesson > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.lesson > .wrap > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  width: 100%;
+  max-width: var(--width-lesson);
+}
+
+.lesson h2 {
+  font-size: var(--text-h3);
+}
+
+.lesson math {
+  font-size: 1.1em;
+}
+
+.lesson-rule math[display="block"] {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: var(--text-lg);
+  background: var(--color-soft);
+  border-radius: var(--radius-sm);
+}
+
+.lesson-rule h3 {
+  margin-bottom: var(--space-1);
+}
+
+.lesson-examples {
+  display: grid;
+  gap: var(--space-5);
+  counter-reset: example;
+}
+
+.lesson-examples > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  counter-increment: example;
+}
+
+.lesson-examples h3::before {
+  color: var(--color-blue);
+  content: counter(example) ". ";
+}
+
+.lesson-answer {
+  font-weight: var(--weight-strong);
+}
+
+.lesson-mistakes,
+.lesson-tasks {
+  display: grid;
+  gap: var(--space-4);
+  padding-left: var(--space-5);
+}
+
+.lesson-mistakes {
+  list-style: disc;
+}
+
+.lesson-tasks {
+  list-style: decimal;
+}
+
+.lesson-tasks summary {
+  width: fit-content;
+  color: var(--color-blue);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+/* There is no space for the switch and the links to the sections together. */
+@media (max-width: 72rem) {
+  .site-header:has(.language-switch) nav {
+    display: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .hero.is-page h1 {
+    font-size: var(--text-h2);
+  }
+
+  .site-footer > .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .footer-about,
+  .footer-end {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Only the other language: a round button */
+  .language-switch {
+    padding: 0;
+  }
+
+  .language-switch a[aria-current] {
+    display: none;
+  }
+
+  .language-switch a {
+    width: var(--size-language-phone);
+    height: var(--size-language-phone);
+    padding: 0;
+  }
+
+  .exam-topics,
+  .teachers.is-single .teacher {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teachers.is-single .teacher-name {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .lesson-examples > li {
+    padding: var(--space-4);
+  }
+
+  .site-footer > .wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lesson-rule math[display="block"] {
+    padding-inline: var(--space-1);
+    font-size: var(--text-md);
+  }
+}

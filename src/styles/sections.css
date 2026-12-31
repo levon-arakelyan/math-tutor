@@ -31,13 +31,13 @@
   margin-right: var(--space-3);
 }
 
-:is(.site-header, .site-footer) nav a {
+.site-header nav a {
   padding-block: var(--space-2);
   font-weight: var(--weight-strong);
   text-decoration: none;
 }
 
-:is(.site-header, .site-footer) nav a:hover {
+.site-header nav a:hover {
   text-decoration: underline;
   text-decoration-thickness: var(--border);
   text-underline-offset: 0.35em;
@@ -118,7 +118,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--space-2) var(--space-6);
-  align-items: baseline;
+  align-items: center;
   padding-block: var(--space-5);
   border-bottom: 1px solid var(--color-line);
 }
@@ -144,7 +144,7 @@
   grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: 0;
-  overflow: hidden;
+  position: relative;
   background: var(--color-paper);
   border-radius: var(--radius);
 }
@@ -158,11 +158,59 @@
     linear-gradient(var(--color-dark-surface) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-dark-surface) 1px, transparent 1px);
   background-size: var(--size-grid) var(--size-grid);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .teacher-name p {
   margin-top: var(--space-1);
   color: var(--color-dark-soft);
+}
+
+/* On the top edge of the card, at the right corner */
+.teacher-name .teacher-badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  background: var(--color-ink);
+  border: var(--border) solid var(--color-accent);
+  border-radius: var(--radius-full);
+  transform: translateY(-50%);
+}
+
+.teacher-star {
+  position: relative;
+  display: grid;
+  font-size: var(--text-lg);
+  filter: drop-shadow(0 0 var(--size-glow) var(--color-accent));
+}
+
+/* Two small sparkles at the star */
+.teacher-star::before,
+.teacher-star::after {
+  content: "";
+  position: absolute;
+  width: var(--size-sparkle);
+  aspect-ratio: 1;
+  background: var(--color-paper);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.teacher-star::before {
+  top: calc(var(--size-sparkle) * -0.4);
+  right: calc(var(--size-sparkle) * -0.4);
+}
+
+.teacher-star::after {
+  bottom: calc(var(--size-sparkle) * -0.3);
+  left: calc(var(--size-sparkle) * -0.3);
 }
 
 .teacher-text {
@@ -718,7 +766,68 @@ html:has(.viewer[open]) {
   font-weight: var(--weight-strong);
 }
 
-.contact-form :is(input:not([hidden]), textarea) {
+/* The label, and the switch at the end of the row */
+.contact-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-strong);
+}
+
+/* Screen readers already say that the field is required. */
+.contact-form .is-required::after {
+  content: " *" / "";
+  color: var(--color-wrong);
+}
+
+/* A phone or an email: a switch, as for the language */
+.contact-types {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-main);
+  border-radius: var(--radius-full);
+}
+
+.contact-types label {
+  position: relative;
+  display: grid;
+  grid-template-rows: none;
+  place-items: center;
+  min-height: var(--size-language);
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.contact-types label:has(:checked) {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.contact-types label:has(:focus-visible) {
+  outline: var(--border) solid var(--color-blue);
+  outline-offset: var(--border);
+}
+
+/* Only on small phones: see below */
+.contact-types svg {
+  display: none;
+}
+
+/* Over the whole label, so that it can be found by touch */
+.contact-types input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact-form :is(input:not([hidden], [type="radio"]), textarea) {
   width: 100%;
   min-height: var(--size-control);
   padding: var(--space-2) var(--space-3);
@@ -728,6 +837,24 @@ html:has(.viewer[open]) {
   background: var(--color-paper);
   border: var(--border) solid var(--color-ink-soft);
   border-radius: var(--radius-sm);
+}
+
+/* The icon in the field shows what to write there. */
+.contact-field {
+  position: relative;
+}
+
+.contact-field svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  color: var(--color-blue);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.contact-form .contact-field input:not([hidden]) {
+  padding-left: calc(var(--space-6) + var(--space-3));
 }
 
 .contact-form textarea {
@@ -756,7 +883,6 @@ html:has(.viewer[open]) {
   font-weight: var(--weight-strong);
 }
 
-/* The phone or the email is enough. */
 .contact-form .contact-hint {
   color: var(--color-ink-soft);
   font-weight: normal;
@@ -770,29 +896,72 @@ html:has(.viewer[open]) {
   color: var(--color-wrong);
 }
 
-/* Footer */
+/* Footer: columns of links, and a line below them */
 .site-footer {
-  padding-block: var(--space-6);
+  padding-block: var(--space-7) var(--space-5);
   color: var(--color-paper);
+  font-size: var(--text-footer);
   background: var(--color-ink);
 }
 
 .site-footer > .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-6);
-  align-items: center;
+  gap: var(--space-6) var(--space-7);
+  justify-content: space-between;
 }
 
-.site-footer nav {
+.footer-about {
+  width: var(--width-footer-about);
+}
+
+.footer-about p {
+  margin-top: var(--space-4);
+  color: var(--color-dark-soft);
+}
+
+.site-footer h2 {
+  margin-bottom: var(--space-3);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: var(--weight-strong);
+  font-stretch: normal;
+  line-height: 1.6;
+}
+
+.site-footer :is(ul, div:not(.wrap) > nav) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.site-footer :is(ul, nav) a {
+  display: inline-block;
+  color: var(--color-dark-soft);
+  text-decoration: none;
+  transition: color var(--time-fast);
+}
+
+.site-footer :is(ul, nav) a:hover {
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.site-footer a svg {
+  margin-right: var(--space-1);
+}
+
+.footer-end {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-5);
-}
-
-.site-footer span {
+  flex-basis: 100%;
+  gap: var(--space-1) var(--space-5);
+  justify-content: space-between;
+  padding-top: var(--space-5);
   color: var(--color-dark-soft);
   font-size: var(--text-sm);
+  border-top: 1px solid var(--color-dark-line);
 }
 
 @media (max-width: 64rem) {
@@ -840,6 +1009,10 @@ html:has(.viewer[open]) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
+  .teacher-name {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
   .teacher-text {
     grid-row: auto;
     grid-template-rows: auto 1fr;
@@ -863,6 +1036,10 @@ html:has(.viewer[open]) {
 
   .teacher {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teacher-name {
+    border-radius: var(--radius) var(--radius) 0 0;
   }
 
   .numbers {
@@ -924,7 +1101,7 @@ html:has(.viewer[open]) {
 }
 
 /* Small phones: the name and the button stay on one line. */
-@media (max-width: 26rem) {
+@media (max-width: 30rem) {
   .site-header > .wrap {
     gap: var(--space-2);
   }
@@ -936,5 +1113,20 @@ html:has(.viewer[open]) {
 
   .brand {
     font-size: var(--text-sm);
+  }
+}
+
+/* The words don't fit next to the label here, so there are icons. Screen readers still read the words. */
+@media (max-width: 30rem) {
+  .contact-types svg {
+    display: block;
+  }
+
+  .contact-types span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

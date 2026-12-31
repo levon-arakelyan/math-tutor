@@ -1,11 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
 import { MAP_EMBED_URL, MAP_URL, MESSENGERS, SECTION } from '../config/site.js';
-import { TEXTS } from '../content/texts.js';
+import { useTexts } from '../hooks/usePage.jsx';
 import { ContactForm } from './ContactForm.jsx';
 
 export function Contact() {
-  const { title, text, messengers, address, addressNote, map, openMap } = TEXTS.contact;
+  const { title, text, messengers, address, addressNote, map, openMap } = useTexts().contact;
   return (
     <section id={SECTION.CONTACT} className="contact">
       <div className="wrap">

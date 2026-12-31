@@ -1,5 +1,6 @@
 export const SITE_NAME = 'MatExams';
 export const DOMAIN = 'matexams.com';
+export const SITE_URL = `https://${DOMAIN}/`;
 
 /** The numbers are only in the links. Viber has its own. */
 const PHONE = '+37498253649';
@@ -13,13 +14,30 @@ export const FORM = {
   URL: 'https://api.web3forms.com/submit',
   ACCESS_KEY: '48a5d65c-072c-4864-aefd-bbadfcf71567',
   TIMEOUT: 15000,
+  MAX_NAME: 100,
+  /** Not only spaces */
+  NAME_PATTERN: String.raw`.*\S.*`,
   MAX_EMAIL: 254,
   MAX_PHONE: 30,
   /** From 8 to 15 digits, with spaces, hyphens and brackets between them */
   PHONE_PATTERN: String.raw`\s*\+?([ \(\)\-]*[0-9]){8,15}\s*`,
+  /** What can't be typed in the phone field */
+  NOT_IN_PHONE: /[^\d+() \-]/g,
   MAX_MESSAGE: 2000,
   ROWS: 3,
 };
+
+/** How we can answer: people choose one of them in the form. The first one is chosen at the start. `id` is also the key of its texts and of its icon. */
+export const CONTACT_TYPES = [
+  {
+    id: 'phone',
+    type: 'tel',
+    pattern: FORM.PHONE_PATTERN,
+    maxLength: FORM.MAX_PHONE,
+    forbidden: FORM.NOT_IN_PHONE,
+  },
+  { id: 'email', type: 'email', maxLength: FORM.MAX_EMAIL },
+];
 
 export const FACEBOOK_URL = 'https://www.facebook.com/people/MatExams/61598409924935';
 
@@ -56,5 +74,7 @@ export const SECTION = {
   STEPS: 'steps',
   FORMATS: 'formats',
   FAQ: 'faq',
+  /** The exam in numbers. Only the pages of the exams have it. */
+  FACTS: 'facts',
   CONTACT: 'contact',
 };
