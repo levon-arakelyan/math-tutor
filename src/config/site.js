@@ -39,6 +39,9 @@ export const CONTACT_TYPES = [
   { id: 'email', type: 'email', maxLength: FORM.MAX_EMAIL },
 ];
 
+/** For the questions about personal data. It is public: it is in the privacy policy. */
+export const PRIVACY_EMAIL = 'yourmatexams@gmail.com';
+
 export const FACEBOOK_URL = 'https://www.facebook.com/people/MatExams/61598409924935';
 
 /** `id` is also the key of the icon in ICONS. */

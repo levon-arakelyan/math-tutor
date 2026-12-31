@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
 import { ICONS } from '../config/icons.js';
-import { PAGE_KIND, PAGES } from '../config/pages.js';
+import { PAGE_KIND, PAGES, PRIVACY_PAGE } from '../config/pages.js';
 import { DOMAIN, MESSENGERS } from '../config/site.js';
 import { EXAMS } from '../content/exams.js';
 import { LESSONS } from '../content/lessons.js';
@@ -48,11 +48,14 @@ export function Footer() {
             ))}
           </ul>
         </div>
+        <p className="footer-trademarks">{footer.trademarks}</p>
         <div className="footer-end">
           <span>
             © {year} {DOMAIN}
           </span>
-          <span>{contact.address}</span>
+          <a href={PRIVACY_PAGE.path} hrefLang={PRIVACY_PAGE.language}>
+            {footer.privacy}
+          </a>
         </div>
       </div>
     </footer>

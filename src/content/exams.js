@@ -10,7 +10,7 @@ export const EXAMS = {
       'Պատրաստվեք մաթեմատիկայի միասնական քննությանը Երևանում կամ առցանց՝ փորձառու կրկնուսույցների հետ։ Անհատական և խմբային պարապմունքներ, իրականին մոտ թեստեր',
     name: 'Միասնական քննություն',
     heading: 'Մաթեմատիկայի միասնական քննության պատրաստում',
-    text: 'Անհատական և խմբային պարապմունքներ փորձառու կրկնուսույցների հետ։ Լրացնում ենք բաց թեմաները և լուծում նախորդ տարիների քննական թեստերը։',
+    text: 'Անհատական և խմբային պարապմունքներ փորձառու կրկնուսույցների հետ։ Լրացնում ենք բաց թեմաները և լուծում իրականին մոտ քննական թեստերը',
     note: 'Պարապմունքները Երևանում են և առցանց',
     facts: {
       title: 'Քննության թեստը',
@@ -91,7 +91,7 @@ export const EXAMS = {
       { name: 'Ստուգում ենք մակարդակը', text: 'Լուծում ենք հարցեր չորս բաժիններից և որոշում, թե որ թեմաներից սկսել' },
       { name: 'Սովորում ենք թեմաները', text: 'Հայերեն բացատրություն, անգլերեն տերմիններ և քննության հարցեր' },
       { name: 'Սովորում ենք խնայել ժամանակը', text: 'Երբ լուծել ձեռքով, երբ օգտվել Desmos գրաֆիկական հաշվիչից' },
-      { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ երկու մոդուլով, ինչպես իրական քննությունը, և Bluebook-ում՝ SAT-ի պաշտոնական հավելվածում' },
+      { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ երկու մոդուլով՝ քննության ձևաչափով, և Bluebook-ում՝ SAT-ի պաշտոնական հավելվածում' },
     ],
     teachers: ['levon'],
     faq: [
@@ -144,7 +144,7 @@ export const EXAMS = {
       { name: 'Ստուգում ենք մակարդակը', text: 'Լուծում ենք հարցեր բոլոր բաժիններից և տեսնում, թե որտեղ են կորչում միավորները' },
       { name: 'Սովորում ենք թեմաները', text: 'Հայերեն բացատրություն, անգլերեն տերմիններ և քննության հարցեր' },
       { name: 'Մարզում ենք արագությունը', text: 'Միջինը մոտ մեկ րոպե ամեն հարցին․ սովորում ենք, թե որ հարցերը թողնել վերջում' },
-      { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ 45 հարց 50 րոպեում, ինչպես իրական քննությունը' },
+      { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ 45 հարց 50 րոպեում՝ քննության ձևաչափով' },
     ],
     teachers: ['levon'],
     faq: [
@@ -166,7 +166,7 @@ export const EXAMS = {
   'sat-en': {
     title: 'SAT Math Tutor in Yerevan and Online | MatExams',
     description:
-      'One-to-one SAT Math tutoring in Yerevan, Armenia, or online. Lessons by topic, our own question bank, and practice tests with two modules like the real SAT.',
+      'One-to-one SAT Math tutoring in Yerevan, Armenia, or online. Lessons by topic, our own question bank, and practice tests with two modules, in the format of the SAT.',
     name: 'SAT',
     heading: 'SAT Math tutor in Yerevan and online',
     text: 'One-to-one lessons for the Math section of the SAT. We explain in Armenian, with all questions and terms in English, and you practice on the learning platform that we built ourselves.',
@@ -191,7 +191,7 @@ export const EXAMS = {
       { name: 'We check your level', text: 'You solve questions from all four areas, and we see which topics to start with' },
       { name: 'We learn the topics', text: 'The idea, the formulas, and questions of the kind that the test has' },
       { name: 'We save time', text: 'When to solve by hand, and when to use the Desmos graphing calculator' },
-      { name: 'You take practice tests', text: 'On our platform, with two modules, like the real test, and in Bluebook, the official SAT app' },
+      { name: 'You take practice tests', text: 'On our platform, with two modules, in the format of the test, and in Bluebook, the official SAT app' },
     ],
     teachers: ['levon'],
     faq: [
@@ -244,7 +244,7 @@ export const EXAMS = {
       { name: 'We check your level', text: 'You solve questions from all areas, and we see where you lose points' },
       { name: 'We learn the topics', text: 'The idea, the formulas, and questions of the kind that the test has' },
       { name: 'We train your speed', text: 'There is about one minute for a question: you learn which ones to leave for the end' },
-      { name: 'You take practice tests', text: 'On our platform, with 45 questions in 50 minutes, like the real test' },
+      { name: 'You take practice tests', text: 'On our platform, with 45 questions in 50 minutes, in the format of the test' },
     ],
     teachers: ['levon'],
     faq: [

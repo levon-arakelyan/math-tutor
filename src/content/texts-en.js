@@ -19,6 +19,10 @@ export const TEXTS_EN = {
     about: 'One-to-one math lessons in Yerevan and online',
     exams: 'Exams',
     sections: 'On this page',
+    privacy: 'Privacy policy',
+    /** The rules of College Board: it must be at the bottom of each page that names the SAT. */
+    trademarks:
+      'SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website. ACT® is a registered trademark of ACT Education Corp., which is not affiliated with, and does not endorse, this website.',
   },
   contact: {
     title: 'Shall we start?',
@@ -45,6 +49,13 @@ export const TEXTS_EN = {
       },
       message: 'Message',
       example: 'For example: your test date and target score',
+      consent: {
+        text: 'I agree that my data is used to contact me, as described in the',
+        link: 'Privacy policy',
+        missing: 'We need your consent to send the form',
+        /** What comes to our inbox */
+        sent: 'Agreed to the processing of the data',
+      },
       send: 'Send',
       sending: 'Sending…',
       sent: 'Sent. We will contact you soon',
@@ -54,6 +65,8 @@ export const TEXTS_EN = {
     address: 'Nor Nork 6th Microdistrict, Yerevan',
     addressNote: 'We send the exact address after you book a lesson',
     map: 'Map: Nor Nork 6th Microdistrict, Yerevan',
+    showMap: 'Show the map',
+    mapNote: 'The map is from Google: when you open it, Google receives your IP address',
     openMap: 'Open in Maps',
   },
 };
@@ -64,7 +77,7 @@ export const TEACHERS_EN = {
     name: 'Levon Arakelyan',
     role: 'Tutor and software developer',
     number: '6+ years',
-    numberNote: 'of work in tutoring and IT spheres, author of our learning platform',
+    numberNote: 'of experience in software development, author of our learning platform',
     subjects: ['SAT', 'ACT'],
   },
 };

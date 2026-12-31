@@ -1,4 +1,5 @@
 import { EXAMS } from '../content/exams.js';
+import { LEGAL } from '../content/legal.js';
 import { LESSONS } from '../content/lessons.js';
 import { FAQ_ITEMS, IMAGE_ALT, SEO_TEXTS } from '../content/seo.js';
 import { TEACHERS } from '../content/teachers.js';
@@ -28,6 +29,7 @@ const getContent = ({ id, kind }) =>
     [PAGE_KIND.HOME]: { ...SEO_TEXTS, name: SITE_NAME, faq: FAQ_ITEMS },
     [PAGE_KIND.EXAM]: EXAMS[id],
     [PAGE_KIND.LESSON]: LESSONS[id],
+    [PAGE_KIND.LEGAL]: LEGAL[id],
   })[kind];
 
 /** There is no phone and no exact address here on purpose: they would become public. */

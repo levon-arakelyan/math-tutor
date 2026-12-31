@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
+import { PRIVACY_PAGE } from '../config/pages.js';
 import { CONTACT_TYPES, FORM, SITE_NAME } from '../config/site.js';
 import { useTexts } from '../hooks/usePage.jsx';
 
@@ -130,6 +131,23 @@ export function ContactForm() {
       <label>
         {texts.message}
         <textarea name="message" rows={FORM.ROWS} maxLength={FORM.MAX_MESSAGE} placeholder={texts.example} />
+      </label>
+      {/* It is sent with the message, as the proof of the consent. */}
+      <label className="contact-consent">
+        <input
+          type="checkbox"
+          name="consent"
+          value={texts.consent.sent}
+          required
+          onInvalid={(event) => showError(event, texts.consent)}
+          onInput={hideError}
+        />
+        <span>
+          {texts.consent.text}{' '}
+          <a href={PRIVACY_PAGE.path} hrefLang={PRIVACY_PAGE.language} target="_blank" rel="noreferrer">
+            {texts.consent.link}
+          </a>
+        </span>
       </label>
       {/* People don't see it. If a bot checks it, Web3Forms ignores the message. */}
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />

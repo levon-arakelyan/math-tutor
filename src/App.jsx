@@ -2,6 +2,7 @@ import { ExamPage } from './components/ExamPage.jsx';
 import { Footer } from './components/Footer.jsx';
 import { Header } from './components/Header.jsx';
 import { HomePage } from './components/HomePage.jsx';
+import { LegalPage } from './components/LegalPage.jsx';
 import { LessonPage } from './components/LessonPage.jsx';
 import { NotFoundPage } from './components/NotFoundPage.jsx';
 import { PAGE_KIND } from './config/pages.js';
@@ -13,6 +14,7 @@ const CONTENT = {
   [PAGE_KIND.HOME]: HomePage,
   [PAGE_KIND.EXAM]: ExamPage,
   [PAGE_KIND.LESSON]: LessonPage,
+  [PAGE_KIND.LEGAL]: LegalPage,
   [PAGE_KIND.NOT_FOUND]: NotFoundPage,
 };
 

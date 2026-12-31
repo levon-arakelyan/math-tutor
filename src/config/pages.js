@@ -8,11 +8,11 @@ export const LANGUAGE_NAMES = {
 };
 
 /** What a page is. Each kind has its own component in App.jsx. */
-export const PAGE_KIND = { HOME: 'home', EXAM: 'exam', LESSON: 'lesson', NOT_FOUND: 'not-found' };
+export const PAGE_KIND = { HOME: 'home', EXAM: 'exam', LESSON: 'lesson', LEGAL: 'legal', NOT_FOUND: 'not-found' };
 
 /**
  * All pages of the site. The texts of an exam page are in content/exams.js, and those of a lesson in
- * content/lessons.js, both under its `id`. `translation` is the ID of the same page in the other language.
+ * content/lessons.js, and those of a legal page in content/legal.js, all under its `id`. `translation` is the ID of the same page in the other language.
  * The addresses are in search results and in links of other sites, so they should not change.
  */
 export const PAGES = [
@@ -64,6 +64,12 @@ export const PAGES = [
     path: '/daser/tvabanakan-progresia/',
     language: LANGUAGE.ARMENIAN,
   },
+  {
+    id: 'privacy',
+    kind: PAGE_KIND.LEGAL,
+    path: '/privacy/',
+    language: LANGUAGE.ARMENIAN,
+  },
 ];
 
 /** GitHub Pages shows this file for all addresses that don't exist. It is not in PAGES, so nothing leads to it. */
@@ -77,6 +83,9 @@ export const NOT_FOUND_PAGE = {
 const INDEX_FILE = 'index.html';
 
 export const getPage = (id) => PAGES.find((page) => page.id === id);
+
+/** It is only in Armenian, and the English pages lead to it too. */
+export const PRIVACY_PAGE = getPage('privacy');
 
 /** By the address in the browser. */
 export function findPage(pathname) {

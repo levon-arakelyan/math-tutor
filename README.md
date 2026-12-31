@@ -27,6 +27,7 @@ Settings → Pages of the repository, where the source must be "GitHub Actions".
 | `src/config/` | Contacts, addresses, icons, the puzzles at the top |
 | `src/config/pages.js` | All pages and their addresses. A new page is added here, and the sitemap and the footer get it by themselves |
 | `src/content/exams.js`, `lessons.js` | The pages of the exams and the free lessons, with their titles for search results |
+| `src/content/legal.js` | The privacy policy. Change it when the form, the map or the hosting changes |
 | `src/content/texts-en.js` | The texts of the English pages |
 | `src/content/seo.js` | The title and the description of the first page in search results |
 | `src/config/seo.js` | The other tags for search engines and shared links |

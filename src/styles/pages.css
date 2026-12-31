@@ -288,6 +288,88 @@
   cursor: pointer;
 }
 
+/* The privacy policy: the text, and the box with the buttons that scroll to its parts */
+.legal > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, var(--width-lesson)) minmax(0, var(--width-contents));
+  gap: var(--space-6) var(--space-7);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.legal header {
+  grid-column: 1 / -1;
+}
+
+.legal-parts {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1;
+  gap: var(--space-6);
+}
+
+.legal-parts section {
+  display: grid;
+  gap: var(--space-3);
+  scroll-margin-top: var(--space-5);
+}
+
+/* It stays under the header while the text moves. */
+.legal-contents {
+  position: sticky;
+  top: calc(var(--height-header) + var(--space-5));
+  grid-row: 2;
+  grid-column: 2;
+  padding: var(--space-5);
+  background: var(--color-soft);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.legal-contents ol {
+  display: grid;
+  gap: var(--space-1);
+  /* The text of the buttons is in line with the title. */
+  margin: var(--space-3) calc(-1 * var(--space-3)) 0;
+}
+
+.legal-contents button {
+  display: flex;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  line-height: 1.45;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition:
+    background var(--time-fast),
+    color var(--time-fast);
+}
+
+.legal-contents button:hover {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.legal h1 {
+  font-size: var(--text-h2);
+}
+
+.legal h2 {
+  font-size: var(--text-xl);
+}
+
+.legal .legal-contents h2 {
+  font-size: var(--text-lg);
+}
+
+.legal-date {
+  margin-top: var(--space-3);
+  color: var(--color-ink-soft);
+}
+
 /* There is no space for the switch and the links to the sections together. */
 @media (max-width: 72rem) {
   .site-header:has(.language-switch) nav {
@@ -296,6 +378,18 @@
 }
 
 @media (max-width: 64rem) {
+  /* The box is above the text and moves with it. */
+  .legal > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-contents,
+  .legal-parts {
+    position: static;
+    grid-row: auto;
+    grid-column: 1;
+  }
+
   .hero.is-page h1 {
     font-size: var(--text-h2);
   }
@@ -307,6 +401,7 @@
   }
 
   .footer-about,
+  .footer-trademarks,
   .footer-end {
     grid-column: 1 / -1;
     width: auto;

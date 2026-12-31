@@ -1,6 +1,6 @@
-/** Counted in the question banks of the platform on 2026-12-30 */
+/** The questions: 8 966 for the Միասնական and 3 600+ for the SAT and the ACT, as in the pictures and texts below */
 export const PLATFORM_NUMBERS = [
-  { number: '17 000+', text: 'հարց՝ Միասնական, SAT և ACT՝ համառոտ լուծումներով' },
+  { number: '12 500+', text: 'հարց՝ Միասնական, SAT և ACT՝ համառոտ լուծումներով' },
   { number: '40+', text: 'միասնական քննության իրականին մոտ թեստ' },
   { number: '250+', text: 'դաս՝ ըստ թեմաների' },
   { number: '∞', text: 'փորձնական թեստ՝ իրական քննության կառուցվածքով' },
@@ -14,7 +14,7 @@ export const getViewImage = (id) => `/platform/${id}.webp`;
 export const PLATFORM_VIEWS = [
   {
     id: 'test',
-    name: 'Քննություն՝ ինչպես իրականում',
+    name: 'Թեստեր՝ իրականին մոտ ձևաչափով',
     text: 'Իրականին մոտ թեստեր՝ իրական ժամանակով և պատասխանների ձևաթղթով։ Արդյունքը՝ տեղում',
     alt: 'Միասնական քննության թեստ՝ ժամաչափով և պատասխանների ձևաթղթով',
   },

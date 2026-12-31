@@ -664,6 +664,21 @@ html:has(.viewer[open]) {
   border: 0;
 }
 
+.contact-map {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-3);
+  place-content: center;
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--color-soft);
+}
+
+.contact-map small {
+  color: var(--color-ink-soft);
+}
+
 .contact-side {
   display: flex;
   flex-direction: column;
@@ -827,7 +842,7 @@ html:has(.viewer[open]) {
   cursor: pointer;
 }
 
-.contact-form :is(input:not([hidden], [type="radio"]), textarea) {
+.contact-form :is(input:not([hidden], [type="radio"], [type="checkbox"]), textarea) {
   width: 100%;
   min-height: var(--size-control);
   padding: var(--space-2) var(--space-3);
@@ -865,6 +880,28 @@ html:has(.viewer[open]) {
 .contact-form ::placeholder {
   color: var(--color-ink-soft);
   opacity: 1;
+}
+
+.contact-form .contact-consent {
+  grid-template-rows: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  font-size: var(--text-sm);
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.contact-consent input {
+  width: var(--size-check);
+  height: var(--size-check);
+  margin: 0;
+  accent-color: var(--color-ink);
+}
+
+.contact-consent a {
+  color: var(--color-blue);
+  text-underline-offset: 0.3em;
 }
 
 .contact-form .button {
@@ -950,6 +987,12 @@ html:has(.viewer[open]) {
 
 .site-footer a svg {
   margin-right: var(--space-1);
+}
+
+.footer-trademarks {
+  flex-basis: 100%;
+  color: var(--color-dark-soft);
+  font-size: var(--text-sm);
 }
 
 .footer-end {
