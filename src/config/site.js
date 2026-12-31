@@ -1,9 +1,6 @@
 export const SITE_NAME = 'MatExams';
 export const DOMAIN = 'matexams.com';
 
-/** Our own site with questions, tests and lessons. Students get its password from us. */
-export const PLATFORM_URL = 'https://levon-arakelyan.github.io/math-exams/';
-
 /** The number is only in the links of WhatsApp, Telegram and Viber. */
 const PHONE = '+37498253649';
 

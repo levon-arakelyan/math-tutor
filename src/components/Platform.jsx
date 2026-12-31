@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState } from 'react';
 import { ICONS } from '../config/icons.js';
-import { PLATFORM_URL, SECTION } from '../config/site.js';
+import { SECTION } from '../config/site.js';
 import {
   getViewImage,
   PLATFORM_NUMBERS,
@@ -59,11 +59,6 @@ export function Platform() {
             </button>
           </div>
         </div>
-        <p className="platform-link" data-reveal="">
-          <a className="button is-accent is-large" href={PLATFORM_URL} target="_blank" rel="noreferrer">
-            {texts.open} <FontAwesomeIcon icon={ICONS.NEXT} />
-          </a>
-        </p>
       </div>
       {isEnlarged && (
         <ScreenViewer viewId={openId} onChange={setOpenId} onClose={() => setIsEnlarged(false)} />

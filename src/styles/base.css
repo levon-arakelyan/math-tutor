@@ -117,17 +117,6 @@ button {
   background: var(--color-ink);
 }
 
-.button.is-accent {
-  color: var(--color-ink);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.button.is-accent:hover {
-  background: var(--color-paper);
-  border-color: var(--color-paper);
-}
-
 .skip-link {
   position: absolute;
   left: var(--space-4);
