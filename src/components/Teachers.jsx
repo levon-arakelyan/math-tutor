@@ -7,9 +7,9 @@ export function Teachers() {
   return (
     <section id={SECTION.TEACHERS} className="section is-soft">
       <div className="wrap">
-        <h2>{title}</h2>
-        <p className="lead">{text}</p>
-        <div className="teachers">
+        <h2 data-reveal="">{title}</h2>
+        {text && <p className="lead" data-reveal="">{text}</p>}
+        <div className="teachers" data-reveal="group">
           {TEACHERS.map((teacher) => (
             <Teacher key={teacher.id} {...teacher} />
           ))}
@@ -19,27 +19,17 @@ export function Teachers() {
   );
 }
 
-function Teacher({ name, photo, role, number, numberNote, facts, subjects }) {
+function Teacher({ name, role, number, numberNote, subjects }) {
   return (
     <article className="teacher">
-      <div className="teacher-photo">
-        {photo ? (
-          <img src={`/photos/${photo}`} alt={name} loading="lazy" />
-        ) : (
-          <span aria-hidden="true">{name[0]}</span>
-        )}
+      <div className="teacher-name">
+        <h3>{name}</h3>
+        <p>{role}</p>
       </div>
       <div className="teacher-text">
-        <h3>{name}</h3>
-        <p className="teacher-role">{role}</p>
         <p className="teacher-number">
           <strong>{number}</strong> {numberNote}
         </p>
-        <ul className="teacher-facts">
-          {facts.map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
         <ul className="teacher-subjects">
           {subjects.map((subject) => (
             <li key={subject}>{subject}</li>

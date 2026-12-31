@@ -7,8 +7,8 @@ export function Programs() {
   return (
     <section id={SECTION.PROGRAMS} className="section">
       <div className="wrap">
-        <h2>{title}</h2>
-        <ul className="programs">
+        <h2 data-reveal="">{title}</h2>
+        <ul className="programs" data-reveal="group">
           {PROGRAMS.map(({ id, name, text, teachers }) => (
             <li key={id}>
               <h3>{name}</h3>

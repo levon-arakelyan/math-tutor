@@ -1,22 +1,19 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
 import { SECTION } from '../config/site.js';
-import { PRICES } from '../content/prices.js';
+import { FORMATS } from '../content/formats.js';
 import { TEXTS } from '../content/texts.js';
 
-export function Prices() {
-  const { title, access } = TEXTS.prices;
+export function Formats() {
+  const { title, access } = TEXTS.formats;
   return (
-    <section id={SECTION.PRICES} className="section is-soft">
+    <section id={SECTION.FORMATS} className="section is-soft">
       <div className="wrap">
-        <h2>{title}</h2>
-        <div className="prices">
-          {PRICES.map(({ id, name, price, unit, facts, isMain }) => (
-            <article key={id} className={isMain ? 'price is-main' : 'price'}>
+        <h2 data-reveal="">{title}</h2>
+        <div className="formats" data-reveal="group">
+          {FORMATS.map(({ id, name, facts, isMain }) => (
+            <article key={id} className="format">
               <h3>{name}</h3>
-              <p className="price-number">
-                <strong>{price}</strong> {unit}
-              </p>
               <ul>
                 {facts.map((fact) => (
                   <li key={fact}>
@@ -33,7 +30,7 @@ export function Prices() {
             </article>
           ))}
         </div>
-        <p className="prices-note">
+        <p className="formats-note" data-reveal="">
           <FontAwesomeIcon icon={ICONS.STAR} /> {access}
         </p>
       </div>

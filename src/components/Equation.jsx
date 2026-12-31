@@ -1,4 +1,5 @@
-const MINUS = '−';
+import { MINUS } from '../config/puzzle.js';
+
 const format = (number) => String(Math.abs(number)).replace('.', ',');
 const getSign = (number) => (number < 0 ? MINUS : '+');
 

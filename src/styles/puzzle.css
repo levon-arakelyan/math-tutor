@@ -29,6 +29,32 @@
   stroke-width: 2;
 }
 
+.puzzle-arrows,
+.puzzle-numbers {
+  fill: var(--color-ink-soft);
+}
+
+.puzzle-numbers {
+  font-size: var(--text-md);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
+.puzzle-numbers.is-under {
+  dominant-baseline: hanging;
+}
+
+.puzzle-numbers.is-left {
+  text-anchor: end;
+}
+
+.puzzle-numbers.is-name {
+  font-family: var(--font-formula);
+  font-size: var(--text-lg);
+  font-style: italic;
+}
+
 .puzzle-curve {
   fill: none;
   stroke: var(--color-blue);

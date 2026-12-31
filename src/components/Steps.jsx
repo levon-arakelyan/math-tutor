@@ -6,8 +6,8 @@ export function Steps() {
   return (
     <section id={SECTION.STEPS} className="section">
       <div className="wrap">
-        <h2>{title}</h2>
-        <ol className="steps">
+        <h2 data-reveal="">{title}</h2>
+        <ol className="steps" data-reveal="group">
           {items.map(({ name, text }) => (
             <li key={name}>
               <h3>{name}</h3>

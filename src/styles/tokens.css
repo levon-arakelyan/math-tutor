@@ -1,6 +1,8 @@
 :root {
   /* The large areas: the header, the top and the contacts */
   --color-main: #cfdffb;
+  /* A thin line on them */
+  --color-main-line: #a9c0ee;
   /* Only for small things, and on dark blue, as in the logo */
   --color-accent: #f4cd5d;
   --color-ink: #17233f;
@@ -13,6 +15,7 @@
   --color-dark-soft: #b9c5e2;
   --color-dark-surface: #22304f;
   --color-correct: #0f7350;
+  --color-wrong: #b3261e;
 
   --font-title: "Noto Serif Armenian Variable", Sylfaen, serif;
   --font-body: "Noto Sans Armenian Variable", "Segoe UI", sans-serif;
@@ -29,7 +32,6 @@
   /* The headline takes two lines: in the whole width, and next to the puzzle. */
   --text-h1: clamp(2.125rem, 10vw, 4rem);
   --text-h1-beside: min(5.1vw, 4.2rem);
-  --text-initial: 9rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -42,6 +44,7 @@
   --space-side: clamp(1rem, 4vw, 2.5rem);
 
   --radius: 0.875rem;
+  --radius-lg: 1.5rem;
   --radius-sm: 0.5rem;
   --radius-full: 999px;
   --border: 2px;
@@ -56,5 +59,14 @@
   --size-control-large: 3.375rem;
   --size-step: 3rem;
   --size-grid: 40px;
+  --height-map: clamp(15rem, 30vw, 22rem);
   --time-fast: 160ms;
+  --time-medium: 280ms;
+  --time-switch: 420ms;
+  --time-slow: 600ms;
+  --time-stagger: 90ms;
+  --time-line: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-switch: cubic-bezier(0.4, 0, 0.2, 1);
+  --distance-rise: 1rem;
 }

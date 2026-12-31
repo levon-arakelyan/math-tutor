@@ -141,14 +141,6 @@ button {
   transform: none;
 }
 
-.draft {
-  padding: var(--space-1) var(--space-4);
-  color: var(--color-paper);
-  font-size: var(--text-sm);
-  text-align: center;
-  background: var(--color-ink);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

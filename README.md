@@ -1,6 +1,6 @@
-# arakelyantutor.am
+# MatExams
 
-The site of three math tutors: Levon, Lilit and Varuzhan Arakelyan. One page in Armenian, made with React and Vite.
+The site (matexams.com) of three math tutors: Levon, Lilit and Varuzhan Arakelyan. One page in Armenian, made with React and Vite.
 
 ```
 npm install
@@ -9,20 +9,24 @@ npm run dev
 
 ## Before publishing
 
-1. `src/config/site.js`: the phone number, and the names in Telegram and Instagram. Now they are invented.
-2. `src/content/prices.js`: the prices and the length of the lessons. Now they are invented.
-3. `public/photos/`: add the photos, and write their names in `photo` in `src/content/teachers.js` (`'levon.jpg'`).
-   Until then the first letter of the name is shown.
-4. Set `IS_DRAFT` in `src/config/site.js` to `false`, and remove the `robots` line in `index.html`, so that search
-   engines can find the site.
+1. `src/config/site.js`, `FORM.ACCESS_KEY`: the key of the contact form from https://web3forms.com. Without it the form
+   shows an error.
+2. When the site is online, add it and `sitemap.xml` to https://search.google.com/search-console.
+
+## Publishing
+
+Each push to `main` publishes the site on GitHub Pages: see `.github/workflows/deploy.yml`. The domain is set in
+Settings → Pages of the repository, where the source must be "GitHub Actions".
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `src/content/` | All texts: teachers, programs, platform, prices, questions |
+| `src/content/` | All texts: teachers, programs, platform, formats, questions |
 | `src/config/` | Contacts, addresses, icons, the puzzles at the top |
+| `src/content/seo.js` | The title and the description in search results |
+| `src/config/seo.js` | The other tags for search engines and shared links |
 | `src/components/` | One component for each part of the page |
 | `src/styles/tokens.css` | Colors, fonts, sizes |
-| `public/platform/` | Pictures of the learning platform |
 | `public/og.png` | The picture that is shown with a shared link |
+| `public/platform/` | Pictures of the learning platform |

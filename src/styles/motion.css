@@ -1,0 +1,126 @@
+/* Subtle animations. People who turned animations off, and printers, get the page without them. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The top, when the page opens */
+  .hero-text > *,
+  .puzzle {
+    animation: rise var(--time-slow) var(--ease-out) backwards;
+    animation-delay: calc(var(--order, 0) * var(--time-stagger));
+  }
+
+  .puzzle {
+    --order: 2;
+  }
+
+  /* The rest, when the page is scrolled to it: see hooks/useReveal.js */
+  .has-motion [data-reveal=""]:not([data-shown]),
+  .has-motion [data-reveal="group"]:not([data-shown]) > * {
+    opacity: 0;
+  }
+
+  .has-motion [data-reveal=""][data-shown],
+  .has-motion [data-reveal="group"][data-shown] > * {
+    animation: rise var(--time-slow) var(--ease-out) backwards;
+    animation-delay: calc(var(--order, 0) * var(--time-stagger));
+  }
+
+  :is(.hero-text, [data-reveal="group"]) > :nth-child(2) {
+    --order: 1;
+  }
+
+  :is(.hero-text, [data-reveal="group"]) > :nth-child(3) {
+    --order: 2;
+  }
+
+  :is(.hero-text, [data-reveal="group"]) > :nth-child(n + 4) {
+    --order: 3;
+  }
+
+  /* The line between the steps goes from each number to the next. */
+  .steps {
+    --line-hidden: inset(0 100% 0 0);
+  }
+
+  .has-motion .steps[data-shown] li::after {
+    animation: draw-line var(--time-line) linear backwards;
+    animation-delay: calc(var(--time-stagger) + var(--order, 0) * var(--time-line));
+  }
+
+  /* One text closes while the other opens, together with the picture. */
+  .views-list button {
+    transition:
+      grid-template-rows var(--time-switch) var(--ease-switch),
+      border-color var(--time-switch) var(--ease-switch);
+  }
+
+  .views-list span {
+    transition:
+      margin-top var(--time-switch) var(--ease-switch),
+      opacity var(--time-switch) var(--ease-switch),
+      visibility var(--time-switch);
+  }
+
+  /* The new picture of the platform appears over the old one, which goes away after that. */
+  .views-screen img {
+    z-index: 1;
+    transition: opacity var(--time-switch) var(--ease-switch);
+  }
+
+  .views-screen img[hidden] {
+    z-index: 0;
+    transition:
+      opacity 0s var(--time-switch),
+      visibility 0s var(--time-switch);
+  }
+
+  .viewer[open],
+  .viewer-picture {
+    animation: appear var(--time-medium) var(--ease-out);
+  }
+
+  /* Browsers that can't animate to `auto` open the answers at once. */
+  .faq details {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--time-medium) var(--ease-out),
+      content-visibility var(--time-medium) allow-discrete;
+  }
+
+  .faq details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* On phones the line goes down: see .steps in sections.css */
+@media (max-width: 40rem) {
+  .has-motion .steps {
+    --line-hidden: inset(0 0 100% 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-rise));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    clip-path: var(--line-hidden);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

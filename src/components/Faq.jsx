@@ -8,8 +8,8 @@ export function Faq() {
   return (
     <section id={SECTION.FAQ} className="section">
       <div className="wrap faq">
-        <h2>{title}</h2>
-        <div>
+        <h2 data-reveal="">{title}</h2>
+        <div data-reveal="group">
           {items.map(({ question, answer }) => (
             <details key={question}>
               <summary>
