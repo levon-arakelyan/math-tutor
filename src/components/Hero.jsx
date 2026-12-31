@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ICONS } from '../config/icons.js';
 import { SECTION } from '../config/site.js';
 import { TEXTS } from '../content/texts.js';
-import { ParabolaPuzzle } from './ParabolaPuzzle.jsx';
+import { GraphPuzzle } from './GraphPuzzle.jsx';
 
 export function Hero() {
   const { title, text, more, note } = TEXTS.hero;
@@ -22,7 +22,7 @@ export function Hero() {
           </div>
           <small>{note}</small>
         </div>
-        <ParabolaPuzzle />
+        <GraphPuzzle />
       </div>
     </section>
   );

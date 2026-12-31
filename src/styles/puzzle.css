@@ -113,19 +113,18 @@
   border-top: var(--border) solid var(--color-ink);
 }
 
-.puzzle-result strong {
+.is-solved .equation {
   color: var(--color-correct);
-  line-height: 1.35;
+}
+
+/* Browsers give formulas their own weight. */
+.is-solved .equation math {
+  font-weight: var(--weight-title);
 }
 
 .equation {
-  font-family: var(--font-formula);
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   line-height: 1.2;
-}
-
-.equation sup {
-  line-height: 0;
 }
 
 @keyframes puzzle-star {

@@ -6,7 +6,7 @@ import { AXES, MINUS, PLANE, PUZZLES } from '../config/puzzle.js';
 import { TEXTS } from '../content/texts.js';
 import { Equation } from './Equation.jsx';
 
-const { X, Y, UNIT, POINTS_PER_UNIT } = PLANE;
+const { X, Y, UNIT, CURVE_PARTS } = PLANE;
 const WIDTH = 2 * X * UNIT;
 const HEIGHT = 2 * Y * UNIT;
 const toLeft = (x) => (x + X) * UNIT;
@@ -21,17 +21,25 @@ const easeOut = (part) => 1 - (1 - part) ** 3;
 const clamp = (value, limit) => Math.max(1 - limit, Math.min(limit - 1, value));
 
 const STEPS = {
-  ArrowLeft: { h: -1, k: 0 },
-  ArrowRight: { h: 1, k: 0 },
-  ArrowUp: { h: 0, k: 1 },
-  ArrowDown: { h: 0, k: -1 },
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: 1 },
+  ArrowDown: { x: 0, y: -1 },
 };
 
-const toPath = (a, { h, k }) =>
-  range(-X * POINTS_PER_UNIT, X * POINTS_PER_UNIT)
-    .map((i) => i / POINTS_PER_UNIT)
-    .map((x, i) => `${i ? 'L' : 'M'}${toLeft(x)} ${toTop(a * (x - h) ** 2 + k)}`)
+/**
+ * One branch of the hyperbola, to the left (`side` −1) or to the right (1) of its center. It starts outside the
+ * plane, next to the vertical asymptote, and its points are closer to each other where it is steeper.
+ */
+const toBranch = (k, center, side) => {
+  const first = Math.abs(k) / (2 * Y);
+  const last = X - side * center.x;
+  return range(0, CURVE_PARTS)
+    .map((i) => side * first * (last / first) ** (i / CURVE_PARTS))
+    .map((shift, i) => `${i ? 'L' : 'M'}${toLeft(center.x + shift)} ${toTop(center.y + k / shift)}`)
     .join('');
+};
+const toPath = (k, center) => toBranch(k, center, -1) + toBranch(k, center, 1);
 
 /** The axes with their arrows, names and numbers. They are under the curve and the stars. */
 function Axes() {
@@ -84,13 +92,13 @@ function Axes() {
   );
 }
 
-/** A parabola whose vertex can be dragged, or moved with the arrow keys, until it goes through two stars. */
-export function ParabolaPuzzle() {
+/** The hyperbola y = k/(x + a) + b. Its center is dragged, or moved with the arrow keys, until it goes through two stars. */
+export function GraphPuzzle() {
   const texts = TEXTS.puzzle;
   const svgRef = useRef(null);
   const [index, setIndex] = useState(0);
-  const { a, target, offset } = PUZZLES[index];
-  const [vertex, setVertex] = useState(PUZZLES[0].start);
+  const { k, target, offset } = PUZZLES[index];
+  const [center, setCenter] = useState(PUZZLES[0].start);
   /** The exact place under the finger. The curve follows it, and the equation has whole numbers. */
   const [dragged, setDragged] = useState(null);
   const glideRef = useRef(0);
@@ -106,22 +114,22 @@ export function ParabolaPuzzle() {
     handle.addEventListener('touchstart', keepPage, { passive: false });
     return () => handle.removeEventListener('touchstart', keepPage);
   }, []);
-  const isSolved = !dragged && vertex.h === target.h && vertex.k === target.k;
-  const shown = dragged ?? vertex;
+  const isSolved = !dragged && center.x === target.x && center.y === target.y;
+  const shown = dragged ?? center;
 
-  const move = ({ h, k }) => setVertex({ h: clamp(h, X), k: clamp(k, Y) });
+  const move = ({ x, y }) => setCenter({ x: clamp(x, X), y: clamp(y, Y) });
   const drag = ({ clientX, clientY }) => {
     const box = svgRef.current.getBoundingClientRect();
-    const h = clamp(((clientX - box.left) / box.width) * 2 * X - X, X);
-    const k = clamp(Y - ((clientY - box.top) / box.height) * 2 * Y, Y);
-    setDragged({ h, k });
-    move({ h: Math.round(h), k: Math.round(k) });
+    const x = clamp(((clientX - box.left) / box.width) * 2 * X - X, X);
+    const y = clamp(Y - ((clientY - box.top) / box.height) * 2 * Y, Y);
+    setDragged({ x, y });
+    move({ x: Math.round(x), y: Math.round(y) });
   };
   const stop = () => {
     cancelAnimationFrame(glideRef.current);
     setDragged(null);
   };
-  /** After the finger is lifted, the vertex goes to the whole numbers of the equation. */
+  /** After the finger is lifted, the center goes to the whole numbers of the equation. */
   const glide = () => {
     if (!dragged || isMotionReduced()) {
       stop();
@@ -136,8 +144,8 @@ export function ParabolaPuzzle() {
       }
       const left = 1 - easeOut(part);
       setDragged({
-        h: vertex.h + (dragged.h - vertex.h) * left,
-        k: vertex.k + (dragged.k - vertex.k) * left,
+        x: center.x + (dragged.x - center.x) * left,
+        y: center.y + (dragged.y - center.y) * left,
       });
       glideRef.current = requestAnimationFrame(step);
     };
@@ -147,7 +155,7 @@ export function ParabolaPuzzle() {
   const goNext = () => {
     const next = (index + 1) % PUZZLES.length;
     setIndex(next);
-    setVertex(PUZZLES[next].start);
+    setCenter(PUZZLES[next].start);
   };
 
   return (
@@ -163,10 +171,15 @@ export function ParabolaPuzzle() {
           ))}
         </g>
         <Axes />
-        <path className="puzzle-curve" d={toPath(a, shown)} />
+        {/* The asymptotes, which cross at the center */}
+        <path
+          className="figure-help"
+          d={`M${toLeft(shown.x)} 0V${HEIGHT}M0 ${toTop(shown.y)}H${WIDTH}`}
+        />
+        <path className="puzzle-curve" d={toPath(k, shown)} />
         {[-offset, offset].map((shift) => {
-          const x = target.h + shift;
-          const y = target.k + a * offset ** 2;
+          const x = target.x + shift;
+          const y = target.y + k / shift;
           return (
             <g key={shift} transform={`translate(${toLeft(x)} ${toTop(y)})`}>
               <path className="puzzle-star" d="M0-15 4.4-5.1 15-4.6 6.9 2.3 9.4 12.7 0 7-9.4 12.7-6.9 2.3-15-4.6-4.4-5.1Z" />
@@ -178,8 +191,8 @@ export function ParabolaPuzzle() {
           className="puzzle-handle"
           tabIndex={0}
           role="button"
-          aria-label={`${texts.handle} (${vertex.h}; ${vertex.k})`}
-          transform={`translate(${toLeft(shown.h)} ${toTop(shown.k)})`}
+          aria-label={`${texts.handle} (${center.x}; ${center.y})`}
+          transform={`translate(${toLeft(shown.x)} ${toTop(shown.y)})`}
           onPointerDown={(event) => {
             cancelAnimationFrame(glideRef.current);
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -193,7 +206,7 @@ export function ParabolaPuzzle() {
             if (!step) return;
             event.preventDefault();
             stop();
-            move({ h: vertex.h + step.h, k: vertex.k + step.k });
+            move({ x: center.x + step.x, y: center.y + step.y });
           }}
         >
           <circle className="puzzle-reach" r="30" />
@@ -201,9 +214,15 @@ export function ParabolaPuzzle() {
         </g>
       </svg>
       <div className="puzzle-result" role="status">
-        {isSolved ? <strong>{texts.solved}</strong> : <Equation a={a} {...vertex} />}
+        <Equation k={k} a={-center.x} b={center.y} />
         {isSolved && (
-          <button type="button" className="button is-dark" onClick={goNext}>
+          <button
+            type="button"
+            className="button is-dark"
+            // Screen readers say that it is solved, because they can't show the green color.
+            aria-label={`${texts.solved}։ ${texts.next}`}
+            onClick={goNext}
+          >
             {texts.next} <FontAwesomeIcon icon={ICONS.NEXT} />
           </button>
         )}

@@ -2,7 +2,7 @@
 export const MOTION = {
   /** Something appears when it is this far above the bottom of the window. */
   REVEAL_MARGIN: '0px 0px -10% 0px',
-  /** How long the vertex of the parabola goes to the nearest whole numbers, in milliseconds */
+  /** How long the center of the hyperbola goes to the nearest whole numbers, in milliseconds */
   GLIDE_TIME: 180,
   REDUCED: '(prefers-reduced-motion: reduce)',
 };
