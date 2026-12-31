@@ -35,7 +35,7 @@ export const EXAMS = {
     plan: [
       { name: 'Ստուգում ենք մակարդակը', text: 'Լուծում ենք մի քանի խնդիր տարբեր թեմաներից և տեսնում, թե ինչն է պետք լրացնել' },
       { name: 'Անցնում ենք թեմաները', text: 'Յուրաքանչյուր թեմայից՝ գաղափարը, բանաձևերը և քննության խնդիրների տեսակները' },
-      { name: 'Լուծում ենք իրականին մոտ թեստեր', text: '40 թեստ մեր հարթակում՝ ժամաչափով և պատասխանների ձևաթղթով' },
+      { name: 'Լուծում ենք իրականին մոտ թեստեր', text: '40+ թեստ մեր հարթակում՝ ժամաչափով և պատասխանների ձևաթղթով' },
       { name: 'Ուղղում ենք սխալները', text: 'Ամեն թեստից հետո քննարկում ենք սխալները և կրկնում այդ թեմաները' },
     ],
     teachers: ['lilit', 'varuzhan', 'levon'],
@@ -54,7 +54,7 @@ export const EXAMS = {
       },
       {
         question: 'Որքա՞ն է տևում պարապմունքը',
-        answer: 'Անհատական պարապմունքը՝ 1-ից 2 ժամ, խմբայինը՝ 1․5-ից 2 ժամ',
+        answer: 'Անհատական պարապմունքը՝ 1-ից 2 ժամ, խմբայինը՝ 1,5-ից 2 ժամ',
       },
       {
         question: 'Ի՞նչ արժե պարապմունքը',
@@ -190,7 +190,7 @@ export const EXAMS = {
     plan: [
       { name: 'We check your level', text: 'You solve questions from all four areas, and we see which topics to start with' },
       { name: 'We learn the topics', text: 'The idea, the formulas, and questions of the kind that the test has' },
-      { name: 'We save time', text: 'When to solve by hand, and when to use the Desmos graphing calculator' },
+      { name: 'You learn to save time', text: 'When to solve by hand, and when to use the Desmos graphing calculator' },
       { name: 'You take practice tests', text: 'On our platform, with two modules, in the format of the test, and in Bluebook, the official SAT app' },
     ],
     teachers: ['levon'],
@@ -201,7 +201,7 @@ export const EXAMS = {
       },
       {
         question: 'Can I use a calculator?',
-        answer: 'Yes, in the whole Math section. The test app also has the Desmos graphing calculator, which significantly facilitate finding of the problem solution',
+        answer: 'Yes, in the whole Math section. The test app also has the Desmos graphing calculator, which can make many problems much easier',
       },
       {
         question: 'Do you also teach Reading and Writing?',
@@ -253,7 +253,7 @@ export const EXAMS = {
         answer: 'ACT Math has 45 questions in 50 minutes, and all of them have answer choices. SAT Math has 44 questions in 70 minutes, and for some of them you type the answer',
       },
       {
-        question: 'I already prepare for the SAT. Does it help?',
+        question: "I'm already preparing for the SAT. Will that help?",
         answer: 'Yes, most of the topics are the same. You need to add the topics that are different and learn to solve faster',
       },
       {
