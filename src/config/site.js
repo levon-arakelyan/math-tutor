@@ -1,8 +1,9 @@
 export const SITE_NAME = 'MatExams';
 export const DOMAIN = 'matexams.com';
 
-/** The number is only in the links of WhatsApp, Telegram and Viber. */
+/** The numbers are only in the links. Viber has its own. */
 const PHONE = '+37498253649';
+const VIBER_PHONE = '+37494253649';
 
 /**
  * The form in the contacts. Web3Forms sends its messages to our email. Get the key at https://web3forms.com:
@@ -26,7 +27,7 @@ export const FACEBOOK_URL = 'https://www.facebook.com/people/MatExams/6159840992
 export const MESSENGERS = [
   { id: 'whatsapp', name: 'WhatsApp', href: `https://wa.me/${PHONE.slice(1)}` },
   { id: 'telegram', name: 'Telegram', href: `https://t.me/${PHONE}` },
-  { id: 'viber', name: 'Viber', href: `viber://chat?number=${encodeURIComponent(PHONE)}` },
+  { id: 'viber', name: 'Viber', href: `viber://chat?number=${encodeURIComponent(VIBER_PHONE)}` },
   { id: 'facebook', name: 'Facebook', href: FACEBOOK_URL },
 ];
 
