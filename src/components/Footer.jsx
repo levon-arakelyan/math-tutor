@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
 import { ICONS } from '../config/icons.js';
-import { PAGE_KIND, PAGES, PRIVACY_PAGE } from '../config/pages.js';
+import { getPage, PAGE_KIND, PAGES, PRIVACY_PAGE } from '../config/pages.js';
 import { DOMAIN, MESSENGERS } from '../config/site.js';
 import { EXAMS } from '../content/exams.js';
 import { LESSONS } from '../content/lessons.js';
@@ -16,6 +16,13 @@ const getLinks = (kind, contents, language) =>
     name: contents[id].name,
   }));
 
+/** English pages lead to the exams that have only an Armenian page too. */
+const getArmenianLinks = (names = {}) =>
+  Object.entries(names).map(([id, name]) => {
+    const { path, language } = getPage(id);
+    return { href: path, name, language };
+  });
+
 export function Footer() {
   const { footer, contact } = useTexts();
   const { language } = usePage();
@@ -23,6 +30,7 @@ export function Footer() {
   const [year, setYear] = useState(null);
   useEffect(() => setYear(new Date().getFullYear()), []);
   const lessons = getLinks(PAGE_KIND.LESSON, LESSONS, language);
+  const exams = [...getLinks(PAGE_KIND.EXAM, EXAMS, language), ...getArmenianLinks(footer.armenianExams)];
   return (
     <footer className="site-footer is-dark">
       <div className="wrap">
@@ -30,7 +38,7 @@ export function Footer() {
           <Brand />
           <p>{footer.about}</p>
         </div>
-        <FooterLinks title={footer.exams} links={getLinks(PAGE_KIND.EXAM, EXAMS, language)} />
+        <FooterLinks title={footer.exams} links={exams} />
         {lessons.length > 0 && <FooterLinks title={footer.lessons} links={lessons} />}
         <div>
           <h2>{footer.sections}</h2>
@@ -66,9 +74,11 @@ const FooterLinks = ({ title, links }) => (
   <nav aria-label={title}>
     <h2>{title}</h2>
     <ul>
-      {links.map(({ href, name }) => (
+      {links.map(({ href, name, language }) => (
         <li key={href}>
-          <a href={href}>{name}</a>
+          <a href={href} hrefLang={language}>
+            {name}
+          </a>
         </li>
       ))}
     </ul>

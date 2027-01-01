@@ -1,5 +1,8 @@
 import { SECTION } from '../config/site.js';
 
+/** The Միասնական, for those who don't know its name */
+const UNIFIED_EXAM = 'Unified exam (Armenia)';
+
 /** The texts of the English pages. They have only the parts of TEXTS that these pages show. */
 export const TEXTS_EN = {
   skip: 'Skip to content',
@@ -7,7 +10,7 @@ export const TEXTS_EN = {
   language: 'Language',
   write: 'Book a lesson',
   links: [
-    { id: SECTION.FACTS, name: 'The test' },
+    { id: SECTION.PROGRAMS, name: 'All exams' },
     { id: SECTION.TEACHERS, name: 'Tutors' },
     { id: SECTION.FAQ, name: 'Questions' },
     { id: SECTION.CONTACT, name: 'Contact' },
@@ -18,7 +21,9 @@ export const TEXTS_EN = {
   footer: {
     about: 'One-to-one math lessons in Yerevan and online',
     exams: 'Exams',
-    sections: 'On this page',
+    /** The exams that have only an Armenian page, by the ID of the page */
+    armenianExams: { miasnakan: UNIFIED_EXAM },
+    sections: 'Sections',
     privacy: 'Privacy policy',
     /** The rules of College Board: it must be at the bottom of each page that names the SAT. */
     trademarks:
@@ -70,9 +75,6 @@ export const TEXTS_EN = {
     openMap: 'Open in Maps',
   },
 };
-
-/** The Միասնական, for those who don't know its name */
-const UNIFIED_EXAM = 'Unified exam (Armenia)';
 
 /** By the ID of the teacher in TEACHERS */
 export const TEACHERS_EN = {
