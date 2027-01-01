@@ -8,12 +8,12 @@ export const TEXTS_EN = {
   write: 'Book a lesson',
   links: [
     { id: SECTION.FACTS, name: 'The test' },
-    { id: SECTION.TEACHERS, name: 'Tutor' },
+    { id: SECTION.TEACHERS, name: 'Tutors' },
     { id: SECTION.FAQ, name: 'Questions' },
     { id: SECTION.CONTACT, name: 'Contact' },
   ],
   exam: { topics: 'What we cover', plan: 'How we prepare' },
-  teachers: { title: 'Your tutors', single: 'Your tutor', text: '' },
+  teachers: { title: 'Our tutors', text: '' },
   faq: { title: 'Common questions' },
   footer: {
     about: 'One-to-one math lessons in Yerevan and online',
@@ -71,13 +71,31 @@ export const TEXTS_EN = {
   },
 };
 
+/** The Միասնական, for those who don't know its name */
+const UNIFIED_EXAM = 'Unified exam (Armenia)';
+
 /** By the ID of the teacher in TEACHERS */
 export const TEACHERS_EN = {
+  lilit: {
+    name: 'Lilit Arakelyan',
+    role: 'Math teacher',
+    badge: 'Certified',
+    number: '20+ years',
+    numberNote: 'of teaching at schools, colleges and universities; passed voluntary teacher certification',
+    subjects: [UNIFIED_EXAM],
+  },
+  varuzhan: {
+    name: 'Varuzhan Arakelyan',
+    role: 'Math teacher',
+    number: '15+ years',
+    numberNote: 'of teaching at schools and universities',
+    subjects: [UNIFIED_EXAM],
+  },
   levon: {
     name: 'Levon Arakelyan',
     role: 'Tutor and software developer',
     number: '6+ years',
     numberNote: 'of experience in software development, author of our learning platform',
-    subjects: ['SAT', 'ACT'],
+    subjects: ['SAT', 'ACT', UNIFIED_EXAM],
   },
 };

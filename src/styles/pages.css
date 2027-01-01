@@ -93,26 +93,6 @@
   color: var(--color-blue);
 }
 
-/* One teacher takes the whole row: the name is next to the text. */
-.teachers.is-single {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.teachers.is-single .teacher {
-  grid-row: auto;
-  grid-template-rows: none;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-}
-
-.teachers.is-single .teacher-name {
-  border-radius: var(--radius) 0 0 var(--radius);
-}
-
-.teachers.is-single .teacher-text {
-  grid-row: auto;
-  grid-template-rows: auto 1fr;
-}
-
 /* The links from the first page to the exams */
 .program-links {
   display: flex;
@@ -424,13 +404,8 @@
     padding: 0;
   }
 
-  .exam-topics,
-  .teachers.is-single .teacher {
+  .exam-topics {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .teachers.is-single .teacher-name {
-    border-radius: var(--radius) var(--radius) 0 0;
   }
 
   .lesson-examples > li {

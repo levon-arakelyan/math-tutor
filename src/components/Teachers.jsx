@@ -6,19 +6,18 @@ import { TEACHERS } from '../content/teachers.js';
 import { TEACHERS_EN } from '../content/texts-en.js';
 import { usePage, useTexts } from '../hooks/usePage.jsx';
 
-/** All teachers, or only those with `ids` */
-export function Teachers({ ids }) {
-  const { title, single, text } = useTexts().teachers;
+export function Teachers() {
+  const { title, text } = useTexts().teachers;
   const { language } = usePage();
-  const teachers = TEACHERS.filter(({ id }) => !ids || ids.includes(id)).map((teacher) =>
+  const teachers = TEACHERS.map((teacher) =>
     language === LANGUAGE.ENGLISH ? { ...teacher, ...TEACHERS_EN[teacher.id] } : teacher,
   );
   return (
     <section id={SECTION.TEACHERS} className="section is-soft">
       <div className="wrap">
-        <h2 data-reveal="">{teachers.length === 1 ? single : title}</h2>
+        <h2 data-reveal="">{title}</h2>
         {text && <p className="lead" data-reveal="">{text}</p>}
-        <div className={teachers.length === 1 ? 'teachers is-single' : 'teachers'} data-reveal="group">
+        <div className="teachers" data-reveal="group">
           {teachers.map((teacher) => (
             <Teacher key={teacher.id} {...teacher} />
           ))}

@@ -42,7 +42,7 @@ export function ExamPage() {
           </ul>
         </div>
       </section>
-      <Teachers ids={exam.teachers} />
+      <Teachers />
       <section className="section">
         <div className="wrap">
           <h2 data-reveal="">{texts.exam.plan}</h2>

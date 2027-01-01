@@ -1,15 +1,14 @@
 /**
  * The pages of the exams, by the ID of the page. `title` and `description` are for search results: Google
- * shows about 60 letters of the title and 155 of the description. `teachers` are IDs from TEACHERS, and
- * `lessons` are IDs of pages.
+ * shows about 60 letters of the title and 155 of the description. `lessons` are IDs of pages.
  */
 export const EXAMS = {
   miasnakan: {
-    title: 'Մաթեմատիկայի միասնական քննության պատրաստում | MatExams',
+    title: 'Մաթեմատիկայի միասնականի պատրաստում Երևանում | MatExams',
     description:
       'Պատրաստվեք մաթեմատիկայի միասնական քննությանը Երևանում կամ առցանց՝ փորձառու կրկնուսույցների հետ։ Անհատական և խմբային պարապմունքներ, իրականին մոտ թեստեր',
     name: 'Միասնական քննություն',
-    heading: 'Մաթեմատիկայի միասնական քննության պատրաստում',
+    heading: 'Մաթեմատիկայի միասնական քննության պատրաստում Երևանում և առցանց',
     text: 'Անհատական և խմբային պարապմունքներ փորձառու կրկնուսույցների հետ։ Լրացնում ենք բաց թեմաները և լուծում իրականին մոտ քննական թեստերը',
     note: 'Պարապմունքները Երևանում են և առցանց',
     facts: {
@@ -38,7 +37,6 @@ export const EXAMS = {
       { name: 'Լուծում ենք իրականին մոտ թեստեր', text: '40+ թեստ մեր հարթակում՝ ժամաչափով և պատասխանների ձևաթղթով' },
       { name: 'Ուղղում ենք սխալները', text: 'Ամեն թեստից հետո քննարկում ենք սխալները և կրկնում այդ թեմաները' },
     ],
-    teachers: ['lilit', 'varuzhan', 'levon'],
     faq: [
       {
         question: 'Ի՞նչ տեսակի առաջադրանքներ կան թեստում',
@@ -47,6 +45,10 @@ export const EXAMS = {
       {
         question: 'Պնդումների փնջում արժե՞ գուշակել',
         answer: 'Պետք է զգույշ լինել․ սխալ պատասխանի համար փնջից կես միավոր է հանվում։ «Չգիտեմ» պատասխանի դեպքում միավոր չեք կորցնում',
+      },
+      {
+        question: 'Որտե՞ղ են անցկացվում միասնականի պարապմունքները',
+        answer: 'Երևանում՝ Նոր Նորքի 6-րդ զանգվածում, և առցանց',
       },
       {
         question: 'Պարապմունքները անհատակա՞ն են, թե՞ խմբային',
@@ -93,7 +95,6 @@ export const EXAMS = {
       { name: 'Սովորում ենք խնայել ժամանակը', text: 'Երբ լուծել ձեռքով, երբ օգտվել Desmos գրաֆիկական հաշվիչից' },
       { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ երկու մոդուլով՝ քննության ձևաչափով, և Bluebook-ում՝ SAT-ի պաշտոնական հավելվածում' },
     ],
-    teachers: ['levon'],
     faq: [
       {
         question: 'Պե՞տք է լավ իմանալ անգլերեն',
@@ -146,7 +147,6 @@ export const EXAMS = {
       { name: 'Մարզում ենք արագությունը', text: 'Միջինը մոտ մեկ րոպե ամեն հարցին․ սովորում ենք, թե որ հարցերը թողնել վերջում' },
       { name: 'Գրում ենք փորձնական թեստեր', text: 'Մեր հարթակում՝ 45 հարց 50 րոպեում՝ քննության ձևաչափով' },
     ],
-    teachers: ['levon'],
     faq: [
       {
         question: 'Ինչո՞վ է ACT Math-ը տարբերվում SAT Math-ից',
@@ -193,7 +193,6 @@ export const EXAMS = {
       { name: 'You learn to save time', text: 'When to solve by hand, and when to use the Desmos graphing calculator' },
       { name: 'You take practice tests', text: 'On our platform, with two modules, in the format of the test, and in Bluebook, the official SAT app' },
     ],
-    teachers: ['levon'],
     faq: [
       {
         question: 'Which language are the lessons in?',
@@ -246,7 +245,6 @@ export const EXAMS = {
       { name: 'We train your speed', text: 'There is about one minute for a question: you learn which ones to leave for the end' },
       { name: 'You take practice tests', text: 'On our platform, with 45 questions in 50 minutes, in the format of the test' },
     ],
-    teachers: ['levon'],
     faq: [
       {
         question: 'How is ACT Math different from SAT Math?',
