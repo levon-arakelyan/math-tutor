@@ -3,7 +3,7 @@ import { TEXTS } from './texts.js';
 
 /** The first page. The texts for search results and shared links. Google shows about 60 letters of the title and 155 of the description. */
 export const SEO_TEXTS = {
-  title: 'Մաթեմատիկայի կրկնուսույց Երևանում և առցանց | MatExams',
+  title: 'Մաթեմատիկայի պարապմունքներ և կրկնուսույց Երևանում | MatExams',
   description:
     'Մաթեմատիկայի անհատական և խմբային պարապմունքներ՝ Երևանում և առցանց։ Պատրաստում ենք Միասնական, SAT և ACT քննություններին։ Երեք կրկնուսույց և սեփական հարթակ',
   city: 'Երևան',
